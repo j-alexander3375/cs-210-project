@@ -1,0 +1,65 @@
+BEGIN PROGRAM
+
+DISPLAY welcome
+
+PROMPT USER for initInvestment
+READ intiInvestment
+
+PROMPT USER for monthlyDeposit
+READ monthlyDeposit 
+
+PROMPT USER for annualInterest (PERCENT)
+READ annualInterest
+
+PROMPT USER for numYears
+READ numYears
+
+CALCULATE totalMonths = numYears * 12
+CALCULATE monthlyInterest = (annualInterest / 100) / 12
+
+AWAIT USER INPUT
+
+
+# Report w/o Monthly Deposits
+
+
+SET balance = initInvestment
+
+DISPLAY "No Monthly Deposits" report header
+
+FOR year FROM 1 TO numYears
+  SET yearlyInterest = 0
+
+  FOR month FROM 1 TO 12
+    CALCULATE interest = balance * monthlyInterest
+    ADD interest TO balance
+    ADD interest TO yearlyInterest
+  END FOR
+
+  DISPLAY year, balance, yearlyInterest
+
+ENDFOR
+
+
+# Report with Monthly Deposits
+
+
+SET balance = initInvestment
+
+DISPLAY "With Monthly Deposits" report header
+
+FOR year FROM 1 To numYears
+  SET yearlyInterest = 0
+
+  FOR month FROM 1 To 12
+    ADD monthlyDeposit TO balance
+    CALCULATE interest = balance * monthlyInterest
+    ADD interest TO balance 
+    ADD interest TO yearlyInterest
+  END FOR
+
+  DISPLAY year, balance, yearlyInterest
+END FOR
+
+END OF PROGRAM
+
