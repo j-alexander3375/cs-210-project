@@ -1,9 +1,5 @@
 # Airgead Banking — Investment Growth Calculator
 
-A C++ console app that answers a simple but powerful question: *how much does consistency actually matter?* You put in an initial investment, a monthly deposit amount, an annual interest rate, and a number of years — and it shows you two tables side by side. One assumes you never add another dollar. The other assumes you contribute every month. The gap between those two projections is the whole point.
-
----
-
 ## What it does
 
 - Collects four inputs: initial investment, monthly deposit, annual interest rate, and number of years
